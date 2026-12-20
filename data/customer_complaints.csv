@@ -1,0 +1,21 @@
+CustomerID,CustomerName,Product,QueryCategory,ComplaintPriority,CustomerChannel,ComplaintText
+CUST001,Ahmed Khan,Rolex Watch,Product Defect,High,Email,The watch I received is not working properly. The second hand keeps stopping after a few minutes. I want a replacement or refund.
+CUST002,Sara Malik,Chanel Perfume,Delivery,Medium,Website,My order was supposed to arrive three days ago but I still haven't received it. The tracking information has not been updated.
+CUST003,Usman Ali,Gucci Handbag,Product Defect,High,WhatsApp,The handbag I received has a damaged zipper and visible scratches. This is unacceptable for such an expensive product.
+CUST004,Ayesha Ahmed,Michael Kors Watch,Payment,Medium,Email,I was charged twice for the same order. Please investigate the duplicate transaction and refund the extra payment.
+CUST005,Bilal Hussain,Dior Perfume,Product Defect,High,Phone,The perfume bottle arrived broken and most of the liquid leaked inside the packaging.
+CUST006,Fatima Noor,Prada Handbag,Delivery,Low,Website,I received my order but the delivery was delayed by almost a week. I would like to know why it took so long.
+CUST007,Hassan Raza,Apple Watch,Account/Order,Medium,Email,"I placed an order last week but cannot find it in my order history. However, the payment was successfully deducted from my account."
+CUST008,Mahnoor Sheikh,Versace Perfume,Customer Service,Medium,WhatsApp,I contacted customer support twice regarding my order but nobody has responded. I am disappointed with the service.
+CUST009,Omar Farooq,Tommy Hilfiger Wallet,Product Defect,Low,Website,The wallet stitching is coming apart after only two days of use. I expected better quality.
+CUST010,Zainab Iqbal,Coach Handbag,Delivery,High,Email,My order was marked as delivered but I never received it. Please investigate this immediately.
+CUST011,Ali Hamza,Armani Perfume,Payment,Medium,Website,My refund was approved ten days ago but the amount has still not been credited to my bank account.
+CUST012,Mariam Tariq,Fossil Watch,Product Defect,Medium,WhatsApp,The watch strap is loose and the clasp does not lock properly. I would like to request a replacement.
+CUST013,Saad Ahmed,Gucci Sunglasses,Account/Order,Low,Email,I received an order confirmation but it contains the wrong delivery address. Please help me correct it before dispatch.
+CUST014,Hira Shah,Chanel Handbag,Product Defect,High,Phone,The handbag appears to be defective. The leather has discoloration and the stitching is uneven. I want to return it.
+CUST015,Kamran Siddiqui,Dolce & Gabbana Perfume,Customer Service,Low,Website,I have a question about the availability of this perfume but the website does not provide enough product information.
+CUST016,Laiba Hassan,Michael Kors Handbag,Delivery,Medium,WhatsApp,My package arrived with damaged outer packaging and the handbag box was crushed. Please advise how I can get a replacement.
+CUST017,Farhan Malik,Tag Heuer Watch,Payment,High,Email,My payment was deducted but the checkout page displayed an error and no order confirmation was generated. Please confirm whether my order exists.
+CUST018,Anum Fatima,YSL Perfume,Product Defect,Medium,Website,The perfume fragrance seems different from the sample I previously purchased. I am concerned about the product's authenticity.
+CUST019,Danish Iqbal,Ray-Ban Sunglasses,Customer Service,Medium,Email,I submitted a return request five days ago but have not received any instructions or updates from your support team.
+CUST020,Mehwish Khan,Prada Wallet,Delivery,High,WhatsApp,I received the wrong product. I ordered a Prada wallet in black but received a different model in brown. Please arrange an exchange.
