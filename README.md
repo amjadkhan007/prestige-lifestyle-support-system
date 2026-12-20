@@ -22,12 +22,26 @@ Prestige Lifestyle Support System is an AI-powered customer support application 
 
 ## Technology Stack
 
-To be finalized as the project evolves.
+- **Language:** Python 3
+- **Data Processing:** Python standard library, CSV and JSON
+- **AI Integration:** Structured prompt-based AI complaint analysis
+- **Testing:** Pytest
+- **Logging:** Python logging module
+- **Version Control:** Git and GitHub
+- **Development Environment:** Visual Studio Code
 
 ## Development Status
 
-Initial project setup in progress.
+Project completed.
+
+The system includes:
+
+- Customer complaint loading and validation.
+- AI prompt generation and structured response processing.
+- Human review and approval workflow.
+- Draft, final and management report generation.
+- Automated tests and workflow state management.
 
 ## License
 
-To be determined.
+This project was developed as an individual practical assessment for the Forward Deployed Engineer (FDE) training program. No open-source license has been assigned.
