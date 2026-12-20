@@ -1,9 +1,20 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "prestige-lifestyle-support-system"
 version = "0.1.0"
 description = "AI-powered customer support system for Prestige Lifestyle"
 requires-python = ">=3.12"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
