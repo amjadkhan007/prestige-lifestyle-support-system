@@ -1,0 +1,10 @@
+
+[project]
+name = "prestige-lifestyle-support-system"
+version = "0.1.0"
+description = "AI-powered customer support system for Prestige Lifestyle"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
