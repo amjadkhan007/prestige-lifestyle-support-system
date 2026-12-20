@@ -1,6 +1,8 @@
 
 import json
 from dataclasses import dataclass
+from pathlib import Path
+import re
 
 from prestige_support.config import PROJECT_ROOT
 
@@ -59,6 +61,16 @@ class AIResultProcessingResult:
     missing_complaint_ids: list[str]
     duplicate_complaint_ids: list[str]
     unknown_complaint_ids: list[str]
+
+
+def validate_workflow_id(workflow_id):
+    """Validate the workflow ID before accessing its directory."""
+
+    if (
+        not isinstance(workflow_id, str)
+        or not re.fullmatch(r"[A-Za-z0-9_-]+", workflow_id)
+    ):
+        raise ValueError("Invalid workflow ID.")
 
 
 def validate_ai_result(result):
@@ -140,10 +152,13 @@ def validate_ai_result(result):
     return errors
 
 
-def process_ai_results(expected_complaint_ids):
-    """Load and validate AI response files."""
+def process_ai_results(expected_complaint_ids, workflow_id):
+    """Load and validate AI responses for a specific workflow."""
 
-    RESPONSES_DIR.mkdir(parents=True, exist_ok=True)
+    validate_workflow_id(workflow_id)
+
+    workflow_dir = RESPONSES_DIR / workflow_id
+    workflow_dir.mkdir(parents=True, exist_ok=True)
 
     expected_ids = set(expected_complaint_ids)
 
@@ -151,7 +166,7 @@ def process_ai_results(expected_complaint_ids):
     invalid_files = []
     unknown_ids = []
 
-    response_files = sorted(RESPONSES_DIR.glob("*.json"))
+    response_files = sorted(workflow_dir.glob("*.json"))
 
     for response_file in response_files:
 
@@ -176,6 +191,7 @@ def process_ai_results(expected_complaint_ids):
             complaint_id = result.get("complaint_id")
 
             if isinstance(complaint_id, str) and complaint_id.strip():
+
                 if complaint_id not in expected_ids:
                     unknown_ids.append(complaint_id)
                     errors.append(
@@ -196,7 +212,7 @@ def process_ai_results(expected_complaint_ids):
                 "errors": errors,
             })
 
-    # Identify duplicate responses and exclude all copies
+    # Identify duplicate responses and exclude all copies.
     duplicate_ids = [
         complaint_id
         for complaint_id, records in valid_candidates.items()

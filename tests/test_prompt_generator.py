@@ -58,7 +58,7 @@ def test_save_prompt(tmp_path, monkeypatch):
     customer_id = "CUST999"
     prompt = "This is a sample complaint analysis prompt."
 
-    prompt_file = save_prompt(customer_id, prompt)
+    prompt_file = save_prompt(customer_id, prompt, "test_workflow")
 
     assert prompt_file.exists()
     assert prompt_file.name == "CUST999.txt"
@@ -87,14 +87,17 @@ def test_generate_prompts(tmp_path, monkeypatch):
         },
     ]
 
-    generated_files = generate_prompts(complaints)
+    generated_files = generate_prompts(complaints, "test_workflow")
 
     assert len(generated_files) == 2
-    assert (tmp_path / "CUST001.txt").exists()
-    assert (tmp_path / "CUST002.txt").exists()
 
-    first_prompt = (tmp_path / "CUST001.txt").read_text(encoding="utf-8")
-    second_prompt = (tmp_path / "CUST002.txt").read_text(encoding="utf-8")
+    workflow_dir = tmp_path / "test_workflow"
+
+    assert (workflow_dir / "CUST001.txt").exists()
+    assert (workflow_dir / "CUST002.txt").exists()
+
+    first_prompt = (workflow_dir / "CUST001.txt").read_text(encoding="utf-8")
+    second_prompt = (workflow_dir / "CUST002.txt").read_text(encoding="utf-8")
 
     assert "Luxury Watch" in first_prompt
     assert "Watch stopped working." in first_prompt
@@ -128,6 +131,55 @@ def test_save_prompt_invalid_customer_id(tmp_path, monkeypatch):
     monkeypatch.setattr(prompt_module, "PROMPTS_DIR", tmp_path)
 
     with pytest.raises(ValueError, match="Customer ID must contain"):
-        save_prompt("///", "Sample prompt")
+        save_prompt("///", "Sample prompt", "test_workflow")
 
     assert not list(tmp_path.iterdir())
+
+
+def test_save_prompt_uses_workflow_directory(tmp_path, monkeypatch):
+
+    monkeypatch.setattr(
+        "prestige_support.prompt_generator.PROMPTS_DIR",
+        tmp_path
+    )
+
+    workflow_id = "workflow_001"
+
+    prompt_file = save_prompt(
+        "CUST001",
+        "Test prompt",
+        workflow_id
+    )
+
+    assert prompt_file == (
+        tmp_path / workflow_id / "CUST001.txt"
+    )
+    assert prompt_file.read_text(encoding="utf-8") == "Test prompt"
+
+
+def test_different_workflows_have_separate_prompt_directories(
+    tmp_path, monkeypatch
+):
+
+    monkeypatch.setattr(
+        "prestige_support.prompt_generator.PROMPTS_DIR",
+        tmp_path
+    )
+
+    first = save_prompt("CUST001", "First prompt", "workflow_001")
+    second = save_prompt("CUST001", "Second prompt", "workflow_002")
+
+    assert first != second
+    assert first.read_text(encoding="utf-8") == "First prompt"
+    assert second.read_text(encoding="utf-8") == "Second prompt"
+
+
+def test_save_prompt_rejects_invalid_workflow_id(tmp_path, monkeypatch):
+
+    monkeypatch.setattr(
+        "prestige_support.prompt_generator.PROMPTS_DIR",
+        tmp_path
+    )
+
+    with pytest.raises(ValueError):
+        save_prompt("CUST001", "Test prompt", "../invalid")

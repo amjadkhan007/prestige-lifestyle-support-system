@@ -1,3 +1,4 @@
+
 import re
 from string import Template
 
@@ -5,6 +6,17 @@ from prestige_support.config import PROJECT_ROOT
 
 
 TEMPLATE_FILE = PROJECT_ROOT / "documentation" / "prompt_template.md"
+PROMPTS_DIR = PROJECT_ROOT / "ai_analysis" / "prompts"
+
+
+def validate_workflow_id(workflow_id):
+    """Validate the workflow ID before creating directories."""
+
+    if (
+        not isinstance(workflow_id, str)
+        or not re.fullmatch(r"[A-Za-z0-9_-]+", workflow_id)
+    ):
+        raise ValueError("Invalid workflow ID.")
 
 
 def load_prompt_template():
@@ -30,22 +42,24 @@ def generate_prompt(template, complaint):
     )
 
 
-PROMPTS_DIR = PROJECT_ROOT / "ai_analysis" / "prompts"
+def save_prompt(customer_id, prompt, workflow_id):
+    """Save an individual prompt inside its workflow directory."""
 
+    validate_workflow_id(workflow_id)
 
-def save_prompt(customer_id, prompt):
-    """Save an individual complaint prompt as a text file."""
-
-    # Keep the customer ID safe for use in a filename
-    if not re.search(r"[A-Za-z0-9]", customer_id):
-        raise ValueError("Customer ID must contain at least one letter or digit.")
+    if not isinstance(customer_id, str) or not re.search(
+        r"[A-Za-z0-9]", customer_id
+    ):
+        raise ValueError(
+            "Customer ID must contain at least one letter or digit."
+        )
 
     safe_id = re.sub(r"[^A-Za-z0-9_-]", "_", customer_id)
 
-    # Create the prompts directory if it doesn't exist
-    PROMPTS_DIR.mkdir(parents=True, exist_ok=True)
+    workflow_dir = PROMPTS_DIR / workflow_id
+    workflow_dir.mkdir(parents=True, exist_ok=True)
 
-    prompt_file = PROMPTS_DIR / f"{safe_id}.txt"
+    prompt_file = workflow_dir / f"{safe_id}.txt"
 
     with open(prompt_file, mode="w", encoding="utf-8") as file:
         file.write(prompt)
@@ -53,9 +67,10 @@ def save_prompt(customer_id, prompt):
     return prompt_file
 
 
+def generate_prompts(complaints, workflow_id):
+    """Generate and save prompts for all valid complaints in a workflow."""
 
-def generate_prompts(complaints):
-    """Generate and save prompts for all valid complaints."""
+    validate_workflow_id(workflow_id)
 
     template = load_prompt_template()
     generated_files = []
@@ -65,7 +80,8 @@ def generate_prompts(complaints):
 
         prompt_file = save_prompt(
             complaint["CustomerID"],
-            prompt
+            prompt,
+            workflow_id
         )
 
         generated_files.append(prompt_file)
